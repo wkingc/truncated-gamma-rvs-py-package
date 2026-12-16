@@ -97,8 +97,8 @@ Run `codex` to sign in and use the CLI. The Codex extension is also included.
 ```bash
 git clone https://github.com/wkingc/truncated-gamma-rvs-py-package.git
 cd truncated-gamma-rvs-py-package
-python3.15 -m venv .venv-3.15
-source .venv-3.15/bin/activate
+python3.15 -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ".[dev]"
 python -m pytest
 ```
@@ -120,7 +120,7 @@ If you use this package in your research, please consider citing it:
     author = {Wade K. Copeland},
     title = {{truncated-gamma-rvs: A Python package for generating random variates from a truncated gamma distribution}},
     url = {https://pypi.org/project/truncated-gamma-rvs/},
-    version = {0.1.7},
+    version = {0.1.8},
     year = {2026}
 }
 ```
