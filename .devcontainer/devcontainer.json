@@ -1,0 +1,16 @@
+{
+  "name": "Truncated Gamma RVS",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": ["openai.chatgpt", "ms-python.python"],
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/venv/bin/python",
+        "python.testing.pytestEnabled": true
+      }
+    }
+  },
+  "postCreateCommand": "python -m pip install -e '.[dev]' build twine",
+  "waitFor": "postCreateCommand"
+}

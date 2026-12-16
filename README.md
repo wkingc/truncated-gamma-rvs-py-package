@@ -2,7 +2,7 @@
 
 [![](https://github.com/wkingc/truncated-gamma-rvs-py-package/actions/workflows/python-package.yml/badge.svg)](https://github.com/wkingc/truncated-gamma-rvs-py-package/actions/workflows/python-package.yml)
 
-[![](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 
 A Python package for generating random variates from a truncated gamma distribution.
 
@@ -72,16 +72,34 @@ Class for working with truncated gamma distributions.
 
 ## Requirements
 
-- Python ≥ 3.9
+- Python ≥ 3.12
 - numpy
 - scipy
 
+We test Python 3.12 through 3.15. For each release, we review the minimum
+Python version supported by the latest releases of both NumPy and SciPy
+and use the higher of their two minimums.
+
 ## Development
+
+### Dev container
+
+With Docker running and the Dev Containers extension installed in VS Code,
+open this repository and run **Dev Containers: Reopen in Container** from the
+Command Palette. The container uses Python 3.15 and installs the package in
+editable mode with its development dependencies, build, and twine.
+
+Run `python -m pytest` in the container terminal to test the package.
+Run `codex` to sign in and use the CLI. The Codex extension is also included.
+
+### Local setup
 
 ```bash
 git clone https://github.com/wkingc/truncated-gamma-rvs-py-package.git
 cd truncated-gamma-rvs-py-package
-pip install -e ".[dev]"
+python3.15 -m venv .venv-3.15
+source .venv-3.15/bin/activate
+python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
@@ -102,7 +120,7 @@ If you use this package in your research, please consider citing it:
     author = {Wade K. Copeland},
     title = {{truncated-gamma-rvs: A Python package for generating random variates from a truncated gamma distribution}},
     url = {https://pypi.org/project/truncated-gamma-rvs/},
-    version = {0.1.6},
+    version = {0.1.7},
     year = {2026}
 }
 ```
